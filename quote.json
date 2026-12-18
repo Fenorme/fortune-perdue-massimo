@@ -1,1 +1,12 @@
-{"note":"rempli par la tâche GitHub au premier passage"}
+{
+  "symbol": "ANT",
+  "price": 155.07,
+  "prevClose": 137.5,
+  "base": 155.07000732421875,
+  "baseDate": "2026-12-18",
+  "time": 1797627601,
+  "marketStart": 1797604200,
+  "marketEnd": 1797627600,
+  "source": "yahoo",
+  "updated": "2026-12-18T22:37:08.025Z"
+}
