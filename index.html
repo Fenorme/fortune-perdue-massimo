@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fortune perdue de Massimo</title>
+<meta name="claude:search" content="Page humoristique qui affiche en gros chiffres rouges la fortune que Massimo aurait eue en acceptant un emploi chez Anthropic, recalculée selon le cours de l'action ANT. Inclut une plaque d'immatriculation du Québec parodique « ANT IPO 2026 » et des équivalences en poutines et loyers.">
+<meta name="description" content="Compteur en temps réel de ce que Massimo a perdu en disant non à Anthropic en 2023.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--red:#e4002b;--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#111,#f2f2f2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+header{border-top:10px solid var(--line);padding:20px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:700}
+header span{color:var(--grey);font-weight:500}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-inline-end:8px;vertical-align:1px}
+.live .dot{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero{padding:clamp(40px,10vh,110px) 0 clamp(32px,6vh,64px)}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.15;font-weight:600;margin:0 0 18px;max-width:28ch}
+.top{display:flex;gap:24px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 28px}
+.top h1{margin:0}
+.plate{margin:0;width:min(100%,340px);flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.plate svg{display:block;width:100%;height:auto}
+#loss{font-stretch:112%;font-weight:900;color:var(--red);font-size:clamp(30px,9.2vw,128px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0}
+#loss .m{display:inline-block;margin-inline-end:.06em}
+#loss .c{font-size:.4em;font-weight:800}
+.sub{color:var(--grey);margin:18px 0 0;max-width:62ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:4px solid var(--line)}
+.grid div{padding:18px 18px 22px 0;border-bottom:1px solid var(--grey)}
+.grid b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(24px,2.8vw,34px);line-height:1.05;font-variant-numeric:tabular-nums}
+.grid small{color:var(--grey);font-size:14px}
+.neg{color:var(--red)}
+.pos{color:#0a7d3b}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.05;margin:64px 0 8px}
+.eq{list-style:none;margin:0;padding:0}
+.eq li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--grey)}
+.eq b{font-stretch:112%;font-weight:800;font-size:clamp(22px,2.6vw,30px);font-variant-numeric:tabular-nums;color:var(--red);text-align:end}
+footer{margin:64px 0 0;padding:20px 0 40px;border-top:4px solid var(--line);color:var(--grey);font-size:14px}
+#err{color:var(--red);font-size:14px;min-height:1.5em;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.live .dot{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div id="state"><i class="dot"></i>Chargement du cours…</div>
+  <span>Nasdaq : ANT · Anthropic</span>
+</header>
+
+<section class="hero">
+  <div class="top">
+    <h1>Valeur nette perdue par Massimo depuis qu'il a dit non à Anthropic en 2023</h1>
+  <figure class="plate" role="img" aria-label="Plaque d'immatriculation du Québec : ANT IPO 2026, Je me souviens">
+    <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="296" height="146" rx="14" fill="#fff" stroke="#c9ced6" stroke-width="2"/>
+      <rect x="8" y="8" width="284" height="134" rx="10" fill="none" stroke="#0a3d91" stroke-width="2.5"/>
+      <circle cx="60" cy="22" r="4" fill="#d7dbe1"/><circle cx="240" cy="22" r="4" fill="#d7dbe1"/>
+      <circle cx="60" cy="128" r="4" fill="#d7dbe1"/><circle cx="240" cy="128" r="4" fill="#d7dbe1"/>
+      <g fill="#0a3d91">
+        <g transform="translate(92 30) scale(.55)"><path d="M0-22c-5 6-7 12-4 19-6-3-11-1-11 4 0 4 4 6 8 4l3 3h-6v3h6c-1 4-3 6-6 7 4 1 8-1 10-4 2 3 6 5 10 4-3-1-5-3-6-7h6v-3h-6l3-3c4 2 8 0 8-4 0-5-5-7-11-4 3-7 1-13-4-19z"/></g>
+        <g transform="translate(208 30) scale(.55)"><path d="M0-22c-5 6-7 12-4 19-6-3-11-1-11 4 0 4 4 6 8 4l3 3h-6v3h6c-1 4-3 6-6 7 4 1 8-1 10-4 2 3 6 5 10 4-3-1-5-3-6-7h6v-3h-6l3-3c4 2 8 0 8-4 0-5-5-7-11-4 3-7 1-13-4-19z"/></g>
+        <text x="150" y="36" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="100%" font-weight="700" font-size="17" letter-spacing="1.5">QUÉBEC</text>
+        <text x="150" y="102" text-anchor="middle" font-family="Archivo,sans-serif" font-stretch="88%" font-weight="700" font-size="62" letter-spacing="2" textLength="232" lengthAdjust="spacingAndGlyphs">ANT IPO</text>
+        <text x="150" y="132" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16">Je me souviens</text>
+      </g>
+      <rect x="18" y="16" width="34" height="20" rx="3" fill="#e4002b"/>
+      <text x="35" y="31" text-anchor="middle" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="12">2026</text>
+    </svg>
+  </figure>
+  </div>
+  <p id="loss" aria-live="polite"><span class="m">−</span><span id="whole">100 000 000</span><span class="c" id="cents">,00 $</span></p>
+  <p class="sub">Ses options d'achat d'actions qu'il n'a jamais eues, recalculées en direct selon le cours de l'action d'Anthropic.</p>
+  <p id="err"></p>
+</section>
+
+<section class="grid">
+  <div><b id="price">—</b><small>Cours de l'action ANT</small></div>
+  <div><b id="today">—</b><small>Perdu aujourd'hui seulement</small></div>
+  <div><b id="since">—</b><small>Depuis que tu as ouvert cette page</small></div>
+  <div><b id="shares">—</b><small>Actions qu'il n'a pas</small></div>
+</section>
+
+<h2>En termes concrets, Massimo n'a pas :</h2>
+<ul class="eq" id="eq"></ul>
+
+<footer>
+  Hypothèse de départ : 100 000 000 $ US au cours de clôture du <span id="bd">18 décembre 2026</span>. Chiffre tout à fait scientifique, établi par un ami bienveillant. Ceci est une blague, pas un conseil financier. Cours de l'action actualisé toutes les 5 minutes pendant les heures de bourse, dernière mise à jour <span id="upd">—</span>.
+</footer>
+</main>
+
+<script>
+{
+  const BASE_VALUE = 100_000_000;
+  const $ = id => document.getElementById(id);
+  const nf = new Intl.NumberFormat('fr-CA', {maximumFractionDigits: 0});
+  const money = (v, d = 2) => new Intl.NumberFormat('fr-CA', {style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d}).format(v);
+  const signed = v => (v > 0 ? '−' : v < 0 ? '+' : '') + money(Math.abs(v), 0);
+
+  const EQ = [
+    ['poutines de La Banquise', 18],
+    ['cafés chez Tim Hortons', 2.5],
+    ['années de loyer d\'un 4½ sur le Plateau', 2100 * 12],
+    ['Tesla Model 3', 45000],
+    ['condos au centre-ville de Montréal', 650000],
+    ['abonnements à Claude Max, à vie (60 ans)', 200 * 12 * 60],
+  ];
+
+  let shares = null, firstValue = null, shown = BASE_VALUE, target = BASE_VALUE, raf = 0;
+
+  function paint(v) {
+    const s = money(v);
+    const i = s.lastIndexOf(',');
+    $('whole').textContent = s.slice(0, i);
+    $('cents').textContent = s.slice(i);
+    $('eq').innerHTML = EQ.map(([label, cost]) =>
+      `<li><span>${label}</span><b>${nf.format(Math.floor(v / cost))}</b></li>`).join('');
+  }
+
+  function animate() {
+    cancelAnimationFrame(raf);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = shown, t0 = performance.now(), dur = reduce ? 0 : 1600;
+    const step = now => {
+      const k = dur ? Math.min(1, (now - t0) / dur) : 1;
+      shown = start + (target - start) * (1 - (1 - k) ** 3);
+      paint(shown);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  function setDelta(el, v) {
+    el.textContent = signed(v);
+    el.className = v > 0 ? 'neg' : v < 0 ? 'pos' : '';
+  }
+
+  async function tick() {
+    try {
+      const r = await fetch('quote.json?t=' + Date.now(), {cache: 'no-store'});
+      const q = await r.json();
+      if (!r.ok || !isFinite(q.price)) throw new Error('cours indisponible');
+      const nowS = Date.now() / 1000;
+      q.open = q.marketStart ? nowS >= q.marketStart && nowS <= q.marketEnd : null;
+      const ago = Math.max(0, Math.round((Date.now() - Date.parse(q.updated)) / 60000));
+      $('upd').textContent = ago < 1 ? 'il y a moins d\'une minute' : 'il y a ' + ago + ' min';
+      shares = BASE_VALUE / q.base;
+      const value = shares * q.price;
+      if (firstValue === null) firstValue = value;
+      target = value;
+      animate();
+      $('price').textContent = money(q.price);
+      setDelta($('today'), q.prevClose ? shares * (q.price - q.prevClose) : 0);
+      setDelta($('since'), value - firstValue);
+      $('shares').textContent = nf.format(shares);
+      const st = $('state');
+      st.classList.toggle('live', q.open === true);
+      st.innerHTML = '<i class="dot"></i>' + (q.open === true ? 'En direct' : q.open === false ? 'Marché fermé · dernier cours' : 'Cours récent');
+      $('err').textContent = '';
+    } catch (e) {
+      $('err').textContent = 'Cours momentanément indisponible, la douleur de Massimo est en pause.';
+    }
+  }
+
+  paint(BASE_VALUE);
+  tick();
+  setInterval(tick, 60000);
+}
+</script>
+</body>
+</html>
