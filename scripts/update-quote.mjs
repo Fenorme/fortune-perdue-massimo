@@ -64,6 +64,7 @@ let base = prev.baseDate === BASE_DATE && !process.env.BASE_PRICE ? prev.base : 
 if (!base) {
   try { base = await basePrice(); } catch (e) { console.error("base failed:", e.message); base = prev.base || price; }
 }
+base = Math.round(base * 100) / 100;
 const out = { symbol: SYMBOL, price, prevClose, base, baseDate: BASE_DATE, time, marketStart: period?.start, marketEnd: period?.end, source, updated: new Date().toISOString() };
 await writeFile("quote.json", JSON.stringify(out, null, 2) + "\n");
 console.log(out);
