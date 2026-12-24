@@ -1,12 +1,12 @@
 {
   "symbol": "ANT",
-  "price": 152.91,
-  "prevClose": 137.85,
+  "price": 157.05,
+  "prevClose": 152.91,
   "base": 155.07,
   "baseDate": "2026-12-18",
-  "time": 1798059601,
+  "time": 1798135201,
   "marketStart": 1798122600,
   "marketEnd": 1798135200,
   "source": "yahoo",
-  "updated": "2026-12-24T10:13:53.688Z"
+  "updated": "2026-12-24T18:42:13.820Z"
 }
